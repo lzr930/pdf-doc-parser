@@ -1,0 +1,5 @@
+# OCR is optional. Install one backend.
+# Pure pip, bundles its own models, works on Windows/Linux/macOS:
+rapidocr-onnxruntime>=1.3
+# Alternative: system tesseract + python wrapper (needs the tesseract binary)
+# pytesseract>=0.3.10

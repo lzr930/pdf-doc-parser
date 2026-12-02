@@ -1,0 +1,70 @@
+{
+  "deviations_from_paper": [
+    {
+      "target": "two_column_reading_order",
+      "metric": "exact_match",
+      "actual_value": "2 columns detected on every body page; no paragraph mixes column 1 and column 2 text",
+      "reference_value": "2 columns detected on every body page; no paragraph mixes column 1 and column 2 text",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "evidence_artifact": "result-json",
+      "explanation": "Checked on the generated two-column fixture: pages[].n_columns == [2, 2, 1] and no block contains both column-1 and column-2 sentences."
+    },
+    {
+      "target": "merged_table_cells",
+      "metric": "exact_match",
+      "actual_value": "Table 2: Treatment colspan=2, Measurement colspan=3, header_rows=2",
+      "reference_value": "Table 2: Treatment colspan=2, Measurement colspan=3, header_rows=2",
+      "score": 1.0,
+      "tolerance": 0.0,
+      "evidence_artifact": "result-json",
+      "explanation": "The line-grid detector reports covered slots as None; spans are rebuilt from the inferred grid lines."
+    },
+    {
+      "target": "reference_list_count",
+      "metric": "absolute_error",
+      "actual_value": 6,
+      "reference_value": 6,
+      "score": 1.0,
+      "tolerance": 0.0,
+      "evidence_artifact": "result-json",
+      "explanation": "Six numbered references on the fixture's third page; doi and page-range tails stay attached to their entry."
+    }
+  ],
+  "sensitivity": [
+    {
+      "param": "figure_area_threshold",
+      "outcome_metric": "figure_recall",
+      "range": "0.02..0.05 of page area",
+      "outcome_range": "1.0 at 0.035 on the synthetic fixture; lower values admit decorative rules"
+    }
+  ],
+  "envelope": [
+    {
+      "param": "column_count",
+      "min": 1,
+      "max": 3,
+      "unit": "columns",
+      "tested": true
+    },
+    {
+      "param": "ocr_dpi",
+      "min": 200,
+      "max": 400,
+      "unit": "dpi",
+      "tested": false
+    }
+  ],
+  "failure_modes": [
+    {
+      "condition": "PDF is encrypted or has no text layer and no OCR backend",
+      "symptom": "status=partial with ocr_unavailable / no_text_layer; no text is fabricated",
+      "evidence_trace": "trace/trace.jsonl"
+    },
+    {
+      "condition": "table has no ruling lines",
+      "symptom": "cells are approximated by the pdfplumber fallback; spans may be missing",
+      "evidence_trace": "trace/trace.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "check": "unique_block_ids",
+      "ok": true,
+      "level": "ok",
+      "detail": "36 blocks, 36 unique ids"
+    },
+    {
+      "check": "blocks_in_page_bounds",
+      "ok": true,
+      "level": "ok",
+      "detail": "out of bounds: none"
+    },
+    {
+      "check": "reading_order_monotonic",
+      "ok": true,
+      "level": "ok",
+      "detail": "per-page reading_order is non-decreasing"
+    },
+    {
+      "check": "table_cells_inside_table",
+      "ok": true,
+      "level": "ok",
+      "detail": "2 tables checked"
+    },
+    {
+      "check": "page_coverage",
+      "ok": true,
+      "level": "ok",
+      "detail": "3/3 pages carry text or OCR"
+    },
+    {
+      "check": "contract_fields_resolved",
+      "ok": true,
+      "level": "ok",
+      "detail": "unresolved: none"
+    },
+    {
+      "check": "every_block_has_evidence",
+      "ok": true,
+      "level": "ok",
+      "detail": "all blocks carry page + bbox"
+    }
+  ],
+  "counts": {
+    "blocks": 36,
+    "tables": 2,
+    "figures": 1,
+    "formulas": 2,
+    "sections": 8,
+    "references": 6,
+    "issues": 4
+  }
+}

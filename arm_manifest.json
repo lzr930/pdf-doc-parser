@@ -1,0 +1,133 @@
+{
+  "arm_version": "1.1",
+  "paper": {
+    "title": "PDF Document Parsing Skill (阅读01｜文献文档解析)",
+    "challenge_id": "product-arena-08-3027d350",
+    "target_claims": [
+      "Reconstruct multi-column reading order without interleaving",
+      "Recover merged table cells with explicit rowspan/colspan",
+      "Return a page and bbox locator for every extracted block"
+    ]
+  },
+  "entrypoint": "scripts/parse_pdf.py",
+  "entrypoint_args": [
+    "--input",
+    "/input",
+    "--output",
+    "/app/output"
+  ],
+  "agents_used": [
+    {
+      "agent_id": "doubao-main",
+      "role": "author and runner"
+    }
+  ],
+  "skills_used": [
+    {
+      "skill_id": "pdf-doc-parser",
+      "version": "1.0.0"
+    }
+  ],
+  "environment": {
+    "python_version": "3.9+",
+    "dependencies": "requirements.txt",
+    "extra_packages": [
+      "rapidocr-onnxruntime (optional OCR)"
+    ],
+    "estimated_runtime_minutes": 1.0,
+    "gpu_required": false
+  },
+  "execution": {
+    "ran_at": "2026-12-02T16:08:40Z",
+    "ran_by": "agent:doubao-main",
+    "wall_time_s": 1800,
+    "exit_code": 0,
+    "log_path": "execution/run.log",
+    "artifacts": [
+      {
+        "id": "result-json",
+        "path": "examples/sample_output/result.example.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "b359f9d3ccb654ccd2d42c0d9eb288c977355947cbb9096bce35ef4e27189c42"
+      },
+      {
+        "id": "document-md",
+        "path": "examples/sample_output/document.example.md",
+        "type": "data",
+        "format": "txt",
+        "checksum_sha256": "70e9707439d8de28bcd91c3173dc17d1b87947629200796471d158e648b27cdc"
+      },
+      {
+        "id": "characterization-json",
+        "path": "characterization.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "9f2e131764ec791978dc51dd2d2d38e173fe507f6cd2d112fffda07f8b8d53e3"
+      },
+      {
+        "id": "result-sample",
+        "path": "execution/results/result.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "b359f9d3ccb654ccd2d42c0d9eb288c977355947cbb9096bce35ef4e27189c42"
+      },
+      {
+        "id": "benchmark-json",
+        "path": "benchmark/results.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "c3e316e7dedab02af7835eb72204e5927dc1fae16410ba335f424a3727e16c09"
+      },
+      {
+        "id": "run-log",
+        "path": "execution/run.log",
+        "type": "log",
+        "format": "txt",
+        "checksum_sha256": "7dea897f33eee261735c4ecc65aaf57d3d73164710cee366a31ff3b841b72135"
+      }
+    ]
+  },
+  "trace": {
+    "files": [
+      "trace/trace.jsonl"
+    ],
+    "step_count": 8
+  },
+  "expected_outputs": [
+    {
+      "name": "two_column_reading_order",
+      "type": "data",
+      "produced_by": [
+        "result-json",
+        "document-md"
+      ],
+      "comparison_method": "exact_match",
+      "tolerance": 0.0
+    },
+    {
+      "name": "merged_table_cells",
+      "type": "data",
+      "produced_by": [
+        "result-json"
+      ],
+      "comparison_method": "exact_match",
+      "tolerance": 0.0
+    },
+    {
+      "name": "reference_list_count",
+      "type": "data",
+      "produced_by": [
+        "result-json"
+      ],
+      "comparison_method": "exact_match",
+      "tolerance": 0.0
+    }
+  ],
+  "handoff": {
+    "next_suggestion": "Run against the three fixed cases; inspect uncertainty for OCR and caption warnings."
+  },
+  "characterization": {
+    "path": "characterization.json"
+  }
+}
